@@ -78,7 +78,7 @@ final class MS12_Checkout
             throw new RuntimeException();
         }
         $ids = array('adult' => $offer['adultVariationId'], 'child' => $offer['childVariationId']);
-        $expanded = MS12_Rules::expand($offer['adultPrice'], $count, $ids, ($offer['approvedAltTariff'] ?? false) === true);
+        $expanded = MS12_Rules::expand($offer['adultPrice'], $count, $ids, ($offer['approvedAltTariff'] ?? false) === true, $event, $session);
         if ($expanded['bundle_cents'] !== $offer['priceCents']) { throw new RuntimeException(); }
         $unit = array();
         foreach ($expanded['tickets'] as $ticket) {
