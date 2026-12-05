@@ -1,0 +1,30 @@
+name: Super 12 pricing
+on:
+  pull_request:
+    paths:
+      - 'wp-content/plugins/madagaskar-super12/**'
+      - 'tests/super12/**'
+      - '.github/workflows/super12-pricing.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'wp-content/plugins/madagaskar-super12/**'
+      - 'tests/super12/**'
+      - '.github/workflows/super12-pricing.yml'
+permissions:
+  contents: read
+jobs:
+  pricing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: PHP syntax
+        run: find wp-content/plugins/madagaskar-super12 tests/super12 -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Existing availability regression
+        run: php tests/super12/pilot-040.php wp-content/plugins/madagaskar-super12
+      - name: Antalya fixed price and checkout
+        run: php tests/super12/antalya-price-freeze.php wp-content/plugins/madagaskar-super12

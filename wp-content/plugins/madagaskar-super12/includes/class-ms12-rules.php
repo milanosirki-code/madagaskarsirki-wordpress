@@ -10,7 +10,7 @@ final class MS12_Rules
      * Only pass true when the caller has verified that the session is approved for online tariffs.
      * Floats, signs, exponent notation, thousands separators and extra precision are rejected.
      */
-    public static function price_cents($adult_price, $approved_online_tariff = false)
+    public static function price_cents($adult_price, $approved_online_tariff = false, $event_id = 0, $session_id = 0)
     {
         if (!is_bool($approved_online_tariff)) {
             throw new InvalidArgumentException('Online tariff approval must be a boolean.');
@@ -24,6 +24,9 @@ final class MS12_Rules
                 ? 'Adult price must be exactly 490, 500, 580 or 600 TRY.'
                 : 'Adult price must be exactly 500 or 600 TRY.');
         }
+        // Owner instruction, 5 Dec 2026: Antalya keeps its existing 2,500 TRY package.
+        // The event/session pair is supplied only by the validated server-side quote.
+        if ($event_id === 63 && in_array($session_id, [319, 320], true)) { return 250000; }
         return ($match[1] === '500' || $match[1] === '490') ? 225000 : 250000;
     }
 
@@ -65,9 +68,9 @@ final class MS12_Rules
      * Each bundle conserves its own total, so adding bundles never reprices another bundle.
      * product_id is included only when a validated mapping is supplied.
      */
-    public static function expand($adult_price, $bundle_quantity, $mapping = null, $approved_online_tariff = false)
+    public static function expand($adult_price, $bundle_quantity, $mapping = null, $approved_online_tariff = false, $event_id = 0, $session_id = 0)
     {
-        $bundle_cents = self::price_cents($adult_price, $approved_online_tariff);
+        $bundle_cents = self::price_cents($adult_price, $approved_online_tariff, $event_id, $session_id);
         self::positive_integer($bundle_quantity, 'bundle quantity');
         if ($bundle_quantity > 10000 || $bundle_quantity > intdiv(PHP_INT_MAX, $bundle_cents)) {
             throw new InvalidArgumentException('Bundle quantity exceeds the safe limit.');

@@ -45,3 +45,7 @@ Seans #290: 13.00 kapı, 13.30 gösteri, yaklaşık 14.30 bitiş.
 Salon ve stadyum aynı bahçe içindedir; mevcut yaklaşım bağlantısı tek başına
 kapı/çıkış planı yerine geçmez. İşletme teslimi 15.00'i aşmamalıdır.
 #289 açılmaz. Marmaris varsayılan kapalı ve kendi seçeneğiyle yönetilir.
+
+
+0.4.3 — 5 Aralık 2026
+Antalya etkinlik 63 / seans 319 ve 320 için Süper 12 fiyatı 2.500 TL'de korunur. Tekli yetişkin fiyatının 490 TL'ye düşmesi bu paketi değiştirmez. Diğer etkinlik ve seansların tarife kuralları korunur. Sunum, sepet, ödeme ve yönetim aynı etkinlik/seans bağlamını kullanır.
