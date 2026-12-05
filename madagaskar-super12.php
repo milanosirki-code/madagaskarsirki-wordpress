@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Madagaskar Sirki – Süper 12
  * Description: Süper 12 (4 yetişkin + 8 çocuk) paketini, aile paketleri gibi satıştaki tüm seanslarda sunar.
- * Version: 0.4.2
+ * Version: 0.4.3
  * Requires PHP: 8.0
  */
 declare(strict_types=1);
@@ -14,7 +14,7 @@ require_once __DIR__ . '/includes/class-ms12-antalya.php';
 require_once __DIR__ . '/includes/class-ms12-catalog.php';
 
 final class MS12_Plugin {
-    private const VERSION = '0.4.2';
+    private const VERSION = '0.4.3';
 
     public static function boot(): void {
         if (!class_exists('MDG_DB') || !function_exists('wc_get_product')) { return; }
@@ -102,7 +102,7 @@ final class MS12_Plugin {
     public static function admin(): void {
         if (!current_user_can('manage_woocommerce')) { return; }
         echo '<div class="wrap"><h1>Madagaskar Sirki – Süper 12</h1>';
-        echo '<p>Fiyat kuralı: 500 TL → 2.250 TL; 600 TL → 2.500 TL. Onaylı 26 seansta ayrıca 490 TL → 2.250 TL, 580 TL → 2.500 TL.</p>';
+        echo '<p>Fiyat kuralı: 500 TL → 2.250 TL; 600 TL → 2.500 TL. Onaylı 26 seansta ayrıca 490 TL → 2.250 TL, 580 TL → 2.500 TL. Antalya 13 Aralık 2026 (319 ve 320 numaralı seanslar): Süper 12 fiyatı 2.500 TL olarak sabittir.</p>';
         echo '<p>' . esc_html(MS12_Pilot::summary()) . '</p>';
         MS12_Pilot::admin_controls();
         $rows = MS12_Catalog::upcoming();
@@ -115,7 +115,7 @@ final class MS12_Plugin {
             $price = $types ? $types['adultPrice'] . ' TL' : 'Doğrulanamadı';
             $package = 'Eşleşme / WooCommerce fiyatı incelenmeli';
             if ($types) {
-                try { $cents = MS12_Rules::price_cents($types['adultPrice'], MS12_Catalog::approved_online_tariff($eid, $sid)); $package = number_format($cents / 100, 0, ',', '.') . ' TL · fiyat kuralına uygun'; }
+                try { $cents = MS12_Rules::price_cents($types['adultPrice'], MS12_Catalog::approved_online_tariff($eid, $sid), $eid, $sid); $package = number_format($cents / 100, 0, ',', '.') . ' TL · fiyat kuralına uygun'; }
                 catch (InvalidArgumentException $e) { $package = 'Tarife onayı gerekli'; }
             }
             $t = new DateTimeImmutable($row->start_at, new DateTimeZone('UTC'));

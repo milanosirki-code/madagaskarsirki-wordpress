@@ -139,7 +139,7 @@ final class MS12_Catalog {
         $approved = self::approved_online_tariff($eid, $sid)
             || ($lab && defined('MS12_LAB_APPROVED_ALT_SESSIONS') && is_array(MS12_LAB_APPROVED_ALT_SESSIONS)
                 && in_array($sid, MS12_LAB_APPROVED_ALT_SESSIONS, true));
-        try { $price = MS12_Rules::price_cents($types['adultPrice'], $approved); }
+        try { $price = MS12_Rules::price_cents($types['adultPrice'], $approved, $eid, $sid); }
         catch (InvalidArgumentException $e) { $blocker = 'Bilet tarifesi Süper 12 fiyat kuralına uygun değil.'; return null; }
         return $types + ['priceCents' => $price, 'maxBundles' => 2, 'approvedAltTariff' => $approved];
     }
